@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Misteri Bandar Kelabu</title>
+<meta name="claude:search" content="Permainan pembelajaran kata adjektif Bahasa Melayu Tingkatan 3 bergaya piksel. Pemain memasukkan nama, memilih Nota Cerita, Cari Harta, Tangkap Kata atau Kuiz Adjektif, menjawab soalan berbintang dan menangkap perkataan yang jatuh. Versi laman web bagi app MIT App Inventor.">
+<meta name="description" content="Misi Kata Adjektif, Bahasa Melayu Tingkatan 3">
+<meta name="theme-color" content="#301668">
+<link rel="icon" href="aset/btn_misi_1.webp">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#14102a;overflow:hidden;font-family:Roboto,"Segoe UI",Arial,sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+#app{position:relative;container-type:size;width:min(100vw,calc(100dvh * 9 / 16));height:100dvh;overflow:hidden;background:#000;
+  --u:calc(100cqw / 360);user-select:none;-webkit-user-select:none}
+@media (min-aspect-ratio:9/16){#app{box-shadow:0 0 40px rgba(0,0,0,.6)}}
+.skrin{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;background-size:100% 100%;background-repeat:no-repeat}
+.skrin.aktif{display:flex}
+button{border:0;background:transparent;background-size:100% 100%;background-repeat:no-repeat;cursor:pointer;font-family:inherit;flex-shrink:0}
+button:active{filter:brightness(.85)}
+.btnimg{background-size:100% 100%}
+/* ---------- Screen1 ---------- */
+#Screen1{justify-content:flex-end}
+#Text_nama{width:80cqw;font-size:calc(var(--u)*18);padding:calc(var(--u)*8);border:0;border-bottom:2px solid #3f51b5;background:rgba(255,255,255,.92);text-align:center;font-family:inherit;outline:none;border-radius:4px 4px 0 0;user-select:text;-webkit-user-select:text}
+#btnMula{width:50cqw;height:calc(var(--u)*60);margin-top:calc(var(--u)*6)}
+#Screen1 .ruangBawah{height:calc(var(--u)*80)}
+/* ---------- Menu ---------- */
+#lblHai{position:absolute;left:37cqw;top:5.5cqh;width:38cqw;height:13cqh;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:calc(var(--u)*15);color:#000;padding:0 calc(var(--u)*6);word-break:break-word}
+#VA_Menu{position:absolute;top:47cqh;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*10)}
+#VA_Menu button{width:60cqw;height:7cqh}
+/* ---------- WebViewer screens ---------- */
+#Nota,#HartaKarun{background:#000}
+.wv{width:100%;flex:1;border:0;background:#fff;display:block}
+.btnHomeBawah{width:52cqw;height:calc(52cqw * 253 / 1000);margin:calc(var(--u)*6) 0;flex-shrink:0}
+#HartaKarun{background:#000}
+/* ---------- Kuiz ---------- */
+#Kuiz{justify-content:flex-start}
+#KMenu{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#Atas{width:100%;height:25cqh;display:flex;align-items:flex-start;padding:calc(var(--u)*6)}
+#HomeMisi{width:calc(var(--u)*44);height:calc(var(--u)*44)}
+.bab{width:82cqw;height:21cqh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bab .tajukMisi{width:43cqw;height:7cqh;object-fit:contain}
+.baris{width:82cqw;height:12cqh;display:flex;justify-content:center;align-items:center}
+.petak{width:20cqw;height:12cqh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.trio{width:19cqw;height:4cqh;display:flex;justify-content:center;align-items:center}
+.trio img{width:5cqw;height:3cqh;object-fit:contain}
+.nombor{width:calc(var(--u)*48);height:calc(var(--u)*48)}
+#RuangBawah{height:12cqh}
+#PanelKuiz{width:100%;height:100%;display:none;flex-direction:column;align-items:center}
+#Bar{width:100%;height:9cqh;display:flex;align-items:center;justify-content:center;background:#101C40;flex-shrink:0}
+#Bar .home{width:14cqw;height:7cqh;background-size:contain;background-position:center}
+#Nyawa{width:57cqw;height:6cqh;object-fit:contain}
+#Bunyi{width:13cqw;height:7cqh;background-size:contain;background-position:center}
+#Mod{width:11cqw;color:#fff;font-weight:700;font-size:calc(var(--u)*11);text-align:center}
+#Ruang{height:19cqh;flex-shrink:0}
+#Panel{width:94cqw;background:#101C40;display:flex;flex-direction:column;align-items:center;padding-bottom:calc(var(--u)*6);gap:calc(var(--u)*3)}
+#Misi{width:100%;color:#FFD440;font-size:calc(var(--u)*16);font-weight:700;text-align:center;padding-top:calc(var(--u)*4)}
+#Status{width:100%;color:#fff;font-size:calc(var(--u)*14);font-weight:700;text-align:center;white-space:pre-wrap}
+#Kad{width:94cqw;display:flex;align-items:center;justify-content:center;background:url(aset/soalan_panjang.webp) center/100% 100% no-repeat}
+#Soalan{width:83cqw;color:#101C40;font-weight:700;font-size:calc(var(--u)*15);text-align:center;line-height:1.25}
+.jawab{width:88cqw;height:7cqh;color:#101C40;font-weight:700;font-size:calc(var(--u)*15);background-image:url(aset/jawapan.webp);display:none;padding:0 calc(var(--u)*10)}
+.jawab.pilih{background-image:url(aset/jawapan_pilih.webp)}
+#Slot{width:88cqw;height:calc(var(--u)*58);display:none;align-items:center;justify-content:center;background:url(aset/ruang.webp) center/100% 100% no-repeat}
+#Slot.aktif{background-image:url(aset/ruang_aktif.webp)}
+#Isian{width:74cqw;font-size:calc(var(--u)*18);border:0;background:transparent;color:#101C40;text-align:center;outline:none;font-family:inherit;user-select:text;-webkit-user-select:text}
+#Arena{position:relative;width:calc(var(--u)*300);height:calc(var(--u)*108);background-size:100% 100%;display:none;touch-action:none}
+#Bola{position:absolute;width:calc(var(--u)*36);height:calc(var(--u)*36);border-radius:50%;background:#D01A40;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25);touch-action:none;cursor:grab}
+#Maklum{width:100%;color:#fff;font-weight:700;font-size:calc(var(--u)*14);text-align:center;min-height:calc(var(--u)*18)}
+#Semak{width:48cqw;height:9cqh;background-image:url(aset/btn_semak.webp);display:none;background-size:contain;background-position:center}
+#Buka{width:74cqw;height:calc(var(--u)*52);background-image:url(aset/jawapan.webp);color:#101C40;font-weight:700;font-size:calc(var(--u)*15);display:none}
+#Lapisan{position:absolute;inset:0;background:rgba(8,15,37,.667);display:none;align-items:center;justify-content:center;z-index:5}
+#Dialog{width:90cqw;min-height:48cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:url(aset/soalan_panjang.webp) center/100% 100% no-repeat;padding:calc(var(--u)*10) 0}
+#TajukKad{width:75cqw;height:calc(var(--u)*42);display:flex;align-items:center;justify-content:center}
+#Tajuk{width:60cqw;background:#101C40;color:#fff;font-weight:700;font-size:calc(var(--u)*14);text-align:center;padding:calc(var(--u)*6) 0}
+#Tutup{width:calc(var(--u)*44);height:calc(var(--u)*42);color:#991B1B;font-size:calc(var(--u)*22);font-weight:700}
+#Burst{width:54cqw;height:12cqh;object-fit:contain;display:none;margin:calc(var(--u)*6) 0}
+#Penjelasan{width:74cqw;color:#101C40;font-weight:700;font-size:calc(var(--u)*15);text-align:center;line-height:1.3}
+#Lanjut{width:50cqw;height:7cqh;background-image:url(aset/btn_seterusnya.webp);margin-top:calc(var(--u)*8);display:none;background-size:contain;background-position:center}
+/* ---------- Tangkap ---------- */
+#Tangkap{background-color:#301668}
+#vaIntro{flex:1;width:100%}
+#imgMulaMisi{width:65cqw;height:13cqh;background:url(aset/misilatest.webp) center/contain no-repeat;margin-bottom:3cqh}
+.tg{display:none !important}
+#Tangkap.main .tg{display:flex !important}
+#Tangkap.main #vaIntro,#Tangkap.main #imgMulaMisi{display:none}
+#haAtas{width:100%;height:8cqh;align-items:center;padding:0 calc(var(--u)*2)}
+#haAtas>button{width:calc(var(--u)*42);height:calc(var(--u)*42)}
+#haTajuk{flex:1;height:100%;align-items:center;justify-content:center;background:url(aset/banner_tajuk.webp) center/100% 100% no-repeat}
+#lblTajuk{color:#ff0;font-weight:700;font-size:calc(var(--u)*18)}
+#haStatus{width:95cqw;height:6cqh;align-items:center;background:url(aset/bar_status.webp) center/100% 100% no-repeat;padding:0 calc(var(--u)*8)}
+#haStatus .hati{width:calc(var(--u)*24);height:calc(var(--u)*24);object-fit:contain}
+#haStatus .ik{width:calc(var(--u)*22);height:calc(var(--u)*22);object-fit:contain}
+#lblMasa{flex:1;color:#fff;font-weight:700;font-size:calc(var(--u)*13);text-align:center}
+#lblMarkah{width:28cqw;color:#fff;font-weight:700;font-size:calc(var(--u)*13);padding-left:calc(var(--u)*4)}
+#haArahan{width:95cqw;height:7cqh;align-items:center;background:url(aset/banner_arahan.webp) center/100% 100% no-repeat;padding:0 calc(var(--u)*10)}
+#haArahan button{width:calc(var(--u)*32);height:calc(var(--u)*32)}
+#lblArahan{flex:1;text-align:center;font-weight:700;font-size:calc(var(--u)*13);color:#000}
+#haJatuh{width:100%;height:54cqh;position:relative}
+.lajur{position:absolute;top:0;width:30cqw;height:100%}
+.papan{position:absolute;left:50%;transform:translateX(-50%);width:calc(var(--u)*100);height:calc(var(--u)*38);background-image:url(aset/papan_kata.webp);font-weight:700;font-size:calc(var(--u)*15);color:#000;pointer-events:none}
+#haBawah{width:100%;height:15cqh;position:relative}
+#haBawah img{position:absolute;bottom:0;width:calc(var(--u)*95);height:calc(var(--u)*95);object-fit:contain;transform:translateX(-50%);transition:left .08s}
+#haKawalan{width:100%;height:9cqh;align-items:center;justify-content:center}
+#haKawalan button{width:calc(var(--u)*80);height:calc(var(--u)*50);background-size:contain;background-position:center}
+#haKawalan .jarak{width:30cqw}
+/* ---------- Notifier ---------- */
+#toast{position:absolute;left:50%;bottom:10cqh;transform:translateX(-50%);max-width:86cqw;background:rgba(40,40,40,.92);color:#fff;font-size:calc(var(--u)*14);padding:calc(var(--u)*10) calc(var(--u)*16);border-radius:calc(var(--u)*20);text-align:center;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.ada{opacity:1}
+#dialogPilih{position:absolute;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:60}
+#dialogPilih .kotak{width:82cqw;background:#fff;border-radius:calc(var(--u)*6);padding:calc(var(--u)*20) calc(var(--u)*20) calc(var(--u)*10);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#dialogPilih h3{font-size:calc(var(--u)*19);margin-bottom:calc(var(--u)*12)}
+#dialogPilih p{font-size:calc(var(--u)*15);white-space:pre-line;line-height:1.5;color:#333}
+#dialogPilih .btns{display:flex;justify-content:flex-end;gap:calc(var(--u)*6);margin-top:calc(var(--u)*14)}
+#dialogPilih .btns button{color:#3F51B5;font-weight:700;font-size:calc(var(--u)*14);padding:calc(var(--u)*10) calc(var(--u)*12)}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== Screen1 : Halaman utama ===== -->
+  <div class="skrin aktif" id="Screen1" style="background-image:url(aset/bg_utama.webp)">
+    <input id="Text_nama" type="text" placeholder="Masukkan nama anda.." autocomplete="off" maxlength="30">
+    <button id="btnMula" class="btnimg" style="background-image:url(aset/btn_mula.webp)" aria-label="Mula"></button>
+    <div class="ruangBawah"></div>
+  </div>
+
+  <!-- ===== Menu ===== -->
+  <div class="skrin" id="Menu" style="background-image:url(aset/bg_menu.webp)">
+    <div id="lblHai">Hai, Wira!</div>
+    <div id="VA_Menu">
+      <button id="btnNota" style="background-image:url(aset/btn_nota.webp)" aria-label="Nota Cerita"></button>
+      <button id="btnhartaKarun" style="background-image:url(aset/btn_harta.webp)" aria-label="Cari Harta"></button>
+      <button id="btnPrestasi" style="background-image:url(aset/btn_tangkap.webp)" aria-label="Tangkap Kata"></button>
+      <button id="btnKuiz" style="background-image:url(aset/btn_kuiz.webp)" aria-label="Kuiz Adjektif"></button>
+    </div>
+  </div>
+
+  <!-- ===== Nota (WebViewer) ===== -->
+  <div class="skrin" id="Nota">
+    <iframe id="notaWV" class="wv" title="Nota Cerita" allow="autoplay"></iframe>
+    <button id="notaKembali" class="btnHomeBawah" style="background-image:url(aset/btn_menu_utama.webp)" aria-label="Menu Utama"></button>
+  </div>
+
+  <!-- ===== HartaKarun (WebViewer) ===== -->
+  <div class="skrin" id="HartaKarun">
+    <iframe id="hartaWV" class="wv" title="Cari Harta" allow="autoplay"></iframe>
+    <button id="hartaKembali" class="btnHomeBawah" style="background-image:url(aset/btn_menu_utama.webp)" aria-label="Menu Utama"></button>
+  </div>
+
+  <!-- ===== Kuiz ===== -->
+  <div class="skrin" id="Kuiz" style="background-image:url(aset/bg_misi.webp)">
+    <div id="KMenu">
+      <div id="Atas"><button id="HomeMisi" style="background-image:url(aset/ico_home.webp)" aria-label="Menu"></button></div>
+      <div class="bab"><img class="tajukMisi" src="aset/btn_misi_1.webp" alt="Misi 1"><div class="baris" data-dari="1" data-hingga="3"></div></div>
+      <div class="bab"><img class="tajukMisi" src="aset/btn_misi_2.webp" alt="Misi 2"><div class="baris" data-dari="4" data-hingga="7"></div></div>
+      <div class="bab"><img class="tajukMisi" src="aset/btn_misi_3.webp" alt="Misi 3"><div class="baris" data-dari="8" data-hingga="10"></div></div>
+      <div id="RuangBawah"></div>
+    </div>
+    <div id="PanelKuiz">
+      <div id="Bar">
+        <button class="home" id="KHome" style="background-image:url(aset/ico_home.webp)" aria-label="Menu"></button>
+        <img id="Nyawa" src="aset/health_6.webp" alt="Nyawa">
+        <button id="Bunyi" style="background-image:url(aset/ico_speaker.webp)" aria-label="Bunyi"></button>
+        <div id="Mod">ON</div>
+      </div>
+      <div id="Ruang"></div>
+      <div id="Panel">
+        <div id="Misi">MISTERI BANDAR KELABU</div>
+        <div id="Status">Kata Adjektif   •   Tingkatan 3</div>
+        <div id="Kad"><div id="Soalan"></div></div>
+        <button class="jawab" id="JawabA">A</button>
+        <button class="jawab" id="JawabB">B</button>
+        <button class="jawab" id="JawabC">C</button>
+        <div id="Slot"><input id="Isian" type="text" placeholder="Taip satu perkataan" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div id="Arena"><div id="Bola"></div></div>
+        <div id="Maklum"></div>
+        <button id="Semak" aria-label="Semak"></button>
+        <button id="Buka">LIHAT PENERANGAN</button>
+      </div>
+    </div>
+    <div id="Lapisan">
+      <div id="Dialog">
+        <div id="TajukKad"><div id="Tajuk"></div><button id="Tutup" aria-label="Tutup">×</button></div>
+        <img id="Burst" src="aset/burst_betul.webp" alt="">
+        <div id="Penjelasan"></div>
+        <button id="Lanjut" aria-label="Seterusnya"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Tangkap ===== -->
+  <div class="skrin" id="Tangkap" style="background-image:url(aset/posterpermulaantangkaplatest.webp)">
+    <div id="haAtas" class="tg">
+      <button id="btnRumah" style="background-image:url(aset/ico_home.webp)" aria-label="Rumah"></button>
+      <div id="haTajuk" class="tg"><span id="lblTajuk">TANGKAP KATA</span></div>
+      <button id="btnBunyi" style="background-image:url(aset/ico_speaker.webp)" aria-label="Bunyi"></button>
+    </div>
+    <div id="haStatus" class="tg">
+      <img class="hati" id="imgHati1" src="aset/hati.webp" alt=""><img class="hati" id="imgHati2" src="aset/hati.webp" alt=""><img class="hati" id="imgHati3" src="aset/hati.webp" alt="">
+      <img class="ik" src="aset/ico_jam.webp" alt="" style="margin-left:calc(var(--u)*6)">
+      <div id="lblMasa">Masa: 90 saat</div>
+      <img class="ik" src="aset/ico_piala.webp" alt="">
+      <div id="lblMarkah">Markah: 0</div>
+    </div>
+    <div id="haArahan" class="tg">
+      <button id="btnJenisKiri" style="background-image:url(aset/ico_left_arrow.webp)" aria-label="Jenis sebelum"></button>
+      <div id="lblArahan"></div>
+      <button id="btnJenisKanan" style="background-image:url(aset/ico_right_arrow.webp)" aria-label="Jenis seterusnya"></button>
+    </div>
+    <div id="haJatuh" class="tg">
+      <div class="lajur" style="left:5cqw"><button class="papan" id="btnKata1">kata</button></div>
+      <div class="lajur" style="left:35cqw"><button class="papan" id="btnKata2">kata</button></div>
+      <div class="lajur" style="left:65cqw"><button class="papan" id="btnKata3">kata</button></div>
+    </div>
+    <div id="haBawah" class="tg"><img id="imgAina" src="aset/aina_bakul.webp" alt="Aina"></div>
+    <div id="haKawalan" class="tg">
+      <button id="btnKiri" style="background-image:url(aset/btn_kiri.webp)" aria-label="Kiri"></button>
+      <div class="jarak"></div>
+      <button id="btnKanan" style="background-image:url(aset/btn_kanan.webp)" aria-label="Kanan"></button>
+    </div>
+    <div id="vaIntro"></div>
+    <button id="imgMulaMisi" aria-label="Mula misi"></button>
+  </div>
+
+  <div id="toast"></div>
+  <div id="dialogPilih"><div class="kotak"><h3 id="dpTajuk"></h3><p id="dpMesej"></p><div class="btns" id="dpBtns"></div></div></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var APP = $('app');
+function u(){ return APP.clientWidth / 360; }           // 1 dp dalam px
+function A(n){ return 'aset/' + n.replace(/\.(png|jpg)$/, '') + '.webp'; }
+function B(n){ return 'bunyi/' + n; }
+
+/* ============ TinyDB (localStorage) ============ */
+var TinyDB = {
+  GetValue: function(tag, dflt){ try{ var v = localStorage.getItem('mbk_db_' + tag); return v === null ? dflt : JSON.parse(v); }catch(e){ return dflt; } },
+  StoreValue: function(tag, v){ try{ localStorage.setItem('mbk_db_' + tag, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ============ Notifier ============ */
+var toastT;
+function ShowAlert(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('ada');
+  clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('ada'); }, 2600);
+}
+function ShowChooseDialog(msg, title, b1, b2, cb){
+  $('dpTajuk').textContent = title; $('dpMesej').textContent = msg;
+  var w = $('dpBtns'); w.innerHTML = '';
+  [b1, b2].forEach(function(lbl){
+    var b = document.createElement('button'); b.textContent = lbl;
+    b.onclick = function(){ $('dialogPilih').style.display = 'none'; cb(lbl); };
+    w.appendChild(b);
+  });
+  $('dialogPilih').style.display = 'flex';
+}
+
+/* ============ Navigasi skrin (macam open/close screen) ============ */
+var tindan = ['Screen1'];
+var SKRIN = {};
+function tunjuk(n){
+  document.querySelectorAll('.skrin').forEach(function(s){ s.classList.toggle('aktif', s.id === n); });
+}
+function bukaSkrin(n){
+  var lama = tindan[tindan.length - 1];
+  tindan.push(n); tunjuk(n);
+  try{ history.pushState({s: tindan.length}, ''); }catch(e){}
+  if(SKRIN[n] && SKRIN[n].mula) SKRIN[n].mula();
+}
+// result = nilai "close screen with value"
+function tutupSkrin(result, dariBack){
+  if(tindan.length <= 1) return;
+  var n = tindan.pop();
+  if(SKRIN[n] && SKRIN[n].tamat) SKRIN[n].tamat();
+  if(!dariBack){ abaikanPop++; try{ history.back(); }catch(e){ abaikanPop--; } }
+  var atas = tindan[tindan.length - 1]; tunjuk(atas);
+  if(SKRIN[atas] && SKRIN[atas].lainDitutup) SKRIN[atas].lainDitutup(result);
+}
+var abaikanPop = 0;
+window.addEventListener('popstate', function(){
+  if(abaikanPop > 0){ abaikanPop--; return; }
+  var atas = tindan[tindan.length - 1];
+  if(SKRIN[atas] && SKRIN[atas].back){ SKRIN[atas].back(); }
+  else tutupSkrin(undefined, true);
+});
+
+/* ============ Screen1 ============ */
+$('btnMula').onclick = function(){
+  var nama = $('Text_nama').value;
+  if(nama.trim() === ''){ ShowAlert('Sila masukkan nama dahulu !'); return; }
+  TinyDB.StoreValue('nama', nama);
+  bukaSkrin('Menu');
+};
+$('Text_nama').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('btnMula').click(); });
+
+/* ============ Menu ============ */
+SKRIN.Menu = {
+  mula: function(){ $('lblHai').textContent = 'Hai, ' + TinyDB.GetValue('nama', 'Wira') + '!'; },
+  lainDitutup: function(result){ if(result === 'home') tutupSkrin(); }
+};
+$('btnNota').onclick = function(){ bukaSkrin('Nota'); };
+$('btnKuiz').onclick = function(){ bukaSkrin('Kuiz'); };
+$('btnPrestasi').onclick = function(){ bukaSkrin('Tangkap'); };
+$('btnhartaKarun').onclick = function(){ bukaSkrin('HartaKarun'); };
+
+/* ============ Nota ============ */
+var NOTA_URL = '../index.html';
+SKRIN.Nota = {
+  mula: function(){ $('notaWV').src = NOTA_URL + '?nama=' + encodeURIComponent(TinyDB.GetValue('nama', '')); },
+  tamat: function(){
+    try{ var w = $('notaWV').contentWindow; w.document.querySelectorAll('audio,video').forEach(function(a){ a.pause(); }); }catch(e){}
+    $('notaWV').src = 'about:blank';
+  }
+};
+// Jambatan "WebViewString": nota.html memanggil window.AppInventor.setWebViewString(...)
+$('notaWV').addEventListener('load', function(){
+  try{
+    var w = $('notaWV').contentWindow;
+    w.AppInventor = { setWebViewString: function(m){ if(m === 'kuiz'){ tutupSkrin(); bukaSkrin('Kuiz'); } } };
+  }catch(e){}
+});
+$('notaKembali').onclick = function(){ tutupSkrin(); };
+
+/* ============ HartaKarun ============ */
+var HARTA_URL = 'https://mijasugg.github.io/misteribandarkelabu_Aktiviti/';
+SKRIN.HartaKarun = {
+  mula: function(){ $('hartaWV').src = HARTA_URL; },
+  tamat: function(){ $('hartaWV').src = 'about:blank'; }
+};
+$('hartaKembali').onclick = function(){ tutupSkrin(); };
+
+/* ============ Bunyi ============ */
+function mainSekali(fail, vol){
+  try{ var a = new Audio(B(fail)); a.volume = vol == null ? 1 : vol; var p = a.play(); if(p && p.catch) p.catch(function(){}); return a; }catch(e){ return null; }
+}
+
+/* ======================================================================
+   KUIZ  (ikut blok Kuiz.bky)
+   ====================================================================== */
+var BANK = [["Pilih satu", "Kabut tebal menyelubungi Bandar Kelabu. Perkataan manakah yang menerangkan keadaan kabut?", "menyelubungi", "tebal", "kabut", "2", "“Tebal” menerangkan kabut. “Menyelubungi” pula ialah kata kerja.", "1  •  Pintu kota"], ["Betul atau salah", "“Wira tiba awal di pintu kota.” Dalam ayat ini, “awal” ialah kata adjektif waktu.", "Betul", "Salah", "", "1", "“Awal” menunjukkan waktu Wira tiba.", "1  •  Pintu kota"], ["Seret dan lepas", "“Perisai itu bujur.” Seret bola ke petak jenis kata adjektif bagi “bujur”.", "A   Ukuran", "B   Warna", "C   Bentuk", "3", "“Bujur” menerangkan bentuk perisai. “Besar” pula menunjukkan ukuran.", "1  •  Pintu kota"], ["Pilih dua", "“Pengawal yang berani itu melintasi jambatan sempit.” Pilih kedua-dua kata adjektif.", "berani", "melintasi", "sempit", "13", "“Berani” menerangkan sifat pengawal dan “sempit” menerangkan ukuran jambatan.", "2  •  Terowong rahsia"], ["Pilih satu", "“Wira hampir dengan menara tetapi masih jauh dari istana.” Apakah persamaan “hampir” dan “jauh”?", "Kedua-duanya menunjukkan cara.", "Kedua-duanya menunjukkan waktu.", "Kedua-duanya menunjukkan jarak.", "3", "Kedua-duanya menerangkan jarak Wira dari sesuatu tempat.", "2  •  Terowong rahsia"], ["Isi tempat kosong", "Taip lawan kata “gelap”. Selepas obor dinyalakan, terowong yang gelap itu menjadi ____.", "", "", "", "terang", "“Terang” berlawanan makna dengan “gelap” dalam konteks cahaya.", "2  •  Terowong rahsia"], ["Seret dan lepas", "“Wira cemas apabila terdengar bunyi tapak kaki.” Seret bola ke petak jenis kata adjektif bagi “cemas”.", "A   Perasaan", "B   Cara", "C   Sifat", "1", "“Cemas” menggambarkan perasaan Wira ketika mendengar bunyi itu.", "2  •  Terowong rahsia"], ["Pilih dua", "“Asap itu berbau busuk dan loceng berbunyi nyaring di lorong gelap.” Pilih perkataan yang berkaitan dengan deria bau dan dengar.", "gelap", "busuk", "nyaring", "23", "Hidung mengesan bau busuk dan telinga mendengar bunyi nyaring. “Gelap” berkaitan dengan penglihatan.", "3  •  Menara Raja Kelabu"], ["Betul atau salah", "“Wira bergerak pantas melepasi pintu merah.” Perkataan “pantas” dan “merah” ialah kata adjektif daripada jenis yang sama.", "Betul", "Salah", "", "2", "“Pantas” menerangkan cara Wira bergerak. “Merah” menerangkan warna pintu.", "3  •  Menara Raja Kelabu"], ["Sunting ayat", "“Menara itu paling tertinggi di bandar ini.” Kekalkan “paling”. Taip satu perkataan untuk menggantikan “tertinggi”.", "", "", "", "tinggi", "“Menara itu paling tinggi di bandar ini.” Gunakan “paling tinggi” atau “tertinggi” untuk menyatakan darjah penghabisan.", "3  •  Menara Raja Kelabu"]];
+var K = {};
+function kReset(){
+  K = { no: 1, skor: 0, item: [], jawapan: '', A: false, B: false, C: false, hp: 6, audio: true, lagu: '',
+        menu: true, kunci: false, hasil: [0,0,0,0,0,0,0,0,0,0,0], tuju: 0 };
+}
+var player1 = null;
+function MainAudio(){
+  if(K.audio){ if(player1){ player1.pause(); } player1 = mainSekali(K.lagu, 0.9); }
+}
+// bina grid nombor + bintang
+document.querySelectorAll('#KMenu .baris').forEach(function(br){
+  for(var n = +br.dataset.dari; n <= +br.dataset.hingga; n++){
+    var p = document.createElement('div'); p.className = 'petak';
+    p.innerHTML = '<div class="trio"><img id="Bintang' + n + 'A" src="aset/star_empty.webp" alt=""><img id="Bintang' + n + 'B" src="aset/star_empty.webp" alt=""><img id="Bintang' + n + 'C" src="aset/star_empty.webp" alt=""></div>' +
+      '<button class="nombor" id="Nombor' + n + '" style="background-image:url(aset/nombor_' + n + '.webp)" aria-label="Soalan ' + n + '"></button>';
+    br.appendChild(p);
+    (function(n){ p.querySelector('button').onclick = function(){ if(K.hasil[n] === 0){ K.no = n; Papar(); } }; })(n);
+  }
+});
+function Bintang(){
+  for(var n = 1; n <= 10; n++){
+    ['A','B','C'].forEach(function(s, i){ $('Bintang' + n + s).src = K.hasil[n] >= i + 1 ? 'aset/star_gold.webp' : 'aset/star_empty.webp'; });
+  }
+}
+function Peta(){
+  $('Lapisan').style.display = 'none';
+  K.menu = true;
+  if(player1){ player1.pause(); player1 = null; }
+  $('PanelKuiz').style.display = 'none';
+  $('Kuiz').style.backgroundImage = 'url(aset/bg_misi.webp)';
+  $('KMenu').style.display = 'flex';
+  Bintang();
+}
+function statusTeks(){ return K.no + ' / 10     •     ' + K.item[0] + '     •     ' + K.skor + ' mata'; }
+function bolaKe(x, y){ var s = u(); $('Bola').style.left = (x * s) + 'px'; $('Bola').style.top = (y * s) + 'px'; }
+function Papar(){
+  $('Lapisan').style.display = 'none';
+  $('Buka').style.display = 'none';
+  K.menu = false; K.kunci = false;
+  $('KMenu').style.display = 'none';
+  $('Kuiz').style.backgroundImage = 'url(aset/v3_bg_kuiz.webp)';
+  $('PanelKuiz').style.display = 'flex';
+  $('Nyawa').src = A('health_' + K.hp);
+  $('Burst').style.display = 'none';
+  K.item = BANK[K.no - 1];
+  K.jawapan = '';
+  $('Misi').textContent = 'MISI ' + K.item[7];
+  $('Status').textContent = statusTeks();
+  $('Soalan').textContent = K.item[1];
+  $('Maklum').textContent = '';
+  $('Lanjut').style.display = 'none';
+  ['JawabA','JawabB','JawabC','Semak'].forEach(function(i){ $(i).style.display = 'none'; });
+  $('Slot').style.display = 'none'; $('Arena').style.display = 'none';
+  $('Isian').value = '';
+  $('Kad').style.height = (K.no === 8 ? 135 : 109) * u() + 'px';
+  $('Slot').classList.remove('aktif');
+  K.A = K.B = K.C = false; Warnakan();
+  if(K.item[0] === 'Seret dan lepas'){
+    $('Arena').style.display = 'block';
+    $('Arena').style.backgroundImage = 'url(' + A('sasaran' + K.no + '_0') + ')';
+    bolaKe(132, 4);
+  } else if(K.item[2] === ''){
+    $('Slot').style.display = 'flex';
+  } else {
+    $('JawabA').style.display = 'block'; $('JawabB').style.display = 'block';
+    $('JawabC').style.display = K.item[4] !== '' ? 'block' : 'none';
+  }
+  $('Semak').style.display = 'block';
+  K.lagu = 'sound_nextlvl.mp3'; MainAudio();
+}
+function Warnakan(){
+  [['JawabA', K.A, 2], ['JawabB', K.B, 3], ['JawabC', K.C, 4]].forEach(function(r){
+    var b = $(r[0]); b.classList.toggle('pilih', r[1]);
+    b.textContent = r[1] ? '✓  ' + (K.item[r[2]] || '') : (K.item[r[2]] || '');
+  });
+}
+function jawabKlik(huruf){
+  $('Maklum').textContent = '';
+  if(K.item[0] === 'Pilih dua'){ K[huruf] = !K[huruf]; }
+  else { K.jawapan = {A:'1', B:'2', C:'3'}[huruf]; K.A = huruf === 'A'; K.B = huruf === 'B'; K.C = huruf === 'C'; }
+  Warnakan();
+}
+$('JawabA').onclick = function(){ jawabKlik('A'); };
+$('JawabB').onclick = function(){ jawabKlik('B'); };
+$('JawabC').onclick = function(){ jawabKlik('C'); };
+$('Isian').addEventListener('focus', function(){ $('Slot').classList.add('aktif'); });
+$('Isian').addEventListener('blur', function(){ $('Slot').classList.remove('aktif'); });
+$('Isian').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('Semak').click(); });
+$('Semak').onclick = function(){
+  if(K.kunci || K.menu) return;
+  if(K.item[0] === 'Pilih dua') K.jawapan = (K.A ? '1' : '') + (K.B ? '2' : '') + (K.C ? '3' : '');
+  if(K.item[2] === ''){ K.jawapan = $('Isian').value.trim().toLowerCase(); $('Isian').blur(); }
+  if(K.item[0] === 'Pilih dua' && K.jawapan.length !== 2){ $('Maklum').textContent = 'Tandakan dua jawapan.'; }
+  else if(K.jawapan === ''){ $('Maklum').textContent = 'Beri jawapan dahulu.'; }
+  else Nilai();
+};
+function Nilai(){
+  K.kunci = true;
+  ['JawabA','JawabB','JawabC','Semak'].forEach(function(i){ $(i).style.display = 'none'; });
+  $('Slot').style.display = 'none'; $('Arena').style.display = 'none';
+  var betul = K.jawapan === K.item[5];
+  K.hasil[K.no] = betul ? 3 : 2;
+  if(betul){
+    K.skor += 10;
+    $('Burst').src = A('burst_betul');
+    $('Tajuk').textContent = '+10 mata   •   Nyawa ' + K.hp + '/6';
+    K.lagu = 'sound_correctans.mp3';
+  } else {
+    if(K.hp >= 1) K.hp -= 1;
+    $('Nyawa').src = A('health_' + K.hp);
+    $('Burst').src = A('burst_ops');
+    $('Tajuk').textContent = '0 mata   •   Nyawa ' + K.hp + '/6';
+    K.lagu = 'sound_wrongans.mp3';
+  }
+  $('Penjelasan').textContent = K.item[6];
+  MainAudio();
+  $('Status').textContent = statusTeks();
+  $('Burst').style.display = 'block';
+  $('Lanjut').style.display = 'block';
+  Muncul();
+}
+function Muncul(){ $('PanelKuiz').style.display = 'none'; $('Lapisan').style.display = 'flex'; }
+$('Tutup').onclick = function(){
+  $('Lapisan').style.display = 'none'; $('PanelKuiz').style.display = 'flex';
+  $('Buka').style.display = 'block';
+  $('Maklum').textContent = K.jawapan === K.item[5] ? 'Betul!' : 'Kurang tepat.';
+};
+$('Buka').onclick = Muncul;
+$('Lanjut').onclick = function(){
+  if(!(K.kunci && !K.menu)) return;
+  var ikut = {1:2, 2:3, 4:5, 5:6, 6:7, 8:9, 9:10};
+  K.tuju = 0;
+  if(ikut[K.no] && K.hasil[ikut[K.no]] === 0) K.tuju = ikut[K.no];
+  if(K.tuju === 0) Peta(); else { K.no = K.tuju; Papar(); }
+};
+$('Bunyi').onclick = function(){
+  K.audio = !K.audio;
+  if(K.audio){ $('Mod').textContent = 'ON'; MainAudio(); }
+  else { $('Mod').textContent = 'OFF'; if(player1) player1.pause(); }
+};
+function keluarKuiz(){ $('Isian').blur(); tutupSkrin(); }
+$('KHome').onclick = keluarKuiz;
+$('HomeMisi').onclick = keluarKuiz;
+// Arena: seret bola / sentuh petak
+function arenaPilih(x, y){
+  if(y >= 47 && x >= 0 && x < 300 && y < 109){
+    K.jawapan = x < 100 ? '1' : (x < 200 ? '2' : '3');
+    $('Arena').style.backgroundImage = 'url(' + A('sasaran' + K.no + '_' + K.jawapan) + ')';
+    $('Maklum').textContent = 'Pilihan anda • ' + K.item[+K.jawapan + 1];
+  } else {
+    $('Arena').style.backgroundImage = 'url(' + A('sasaran' + K.no + '_0') + ')';
+    K.jawapan = '';
+    $('Maklum').textContent = 'Lepaskan bola dalam salah satu petak biru.';
+  }
+  bolaKe(132, 4);
+}
+(function(){
+  var seret = false, arena = $('Arena'), bola = $('Bola');
+  function titik(e){ var r = arena.getBoundingClientRect(), s = u(); return { x: (e.clientX - r.left) / s, y: (e.clientY - r.top) / s }; }
+  bola.addEventListener('pointerdown', function(e){ seret = true; bola.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation(); });
+  bola.addEventListener('pointermove', function(e){ if(!seret) return; var p = titik(e); bolaKe(p.x - 18, p.y - 18); });
+  bola.addEventListener('pointerup', function(e){ if(!seret) return; seret = false; var p = titik(e); arenaPilih(p.x, p.y); });
+  bola.addEventListener('pointercancel', function(){ seret = false; bolaKe(132, 4); });
+  arena.addEventListener('pointerdown', function(e){ if(e.target === bola) return; var p = titik(e); if(p.y >= 47) arenaPilih(p.x, p.y); });
+})();
+SKRIN.Kuiz = {
+  mula: function(){ kReset(); $('Mod').textContent = 'ON'; Peta(); },
+  tamat: function(){ if(player1){ player1.pause(); player1 = null; } }
+};
+
+/* ======================================================================
+   TANGKAP KATA  (ikut blok Tangkap.bky)
+   ====================================================================== */
+function csv(s){ return s.split(','); }
+var soalanJenis = csv('warna,perasaan,ukuran,bentuk,jarak,waktu,pancaindera,sifatan,cara');
+var soalanKata = csv('merah,gembira,besar,bulat,jauh,baharu,manis,rajin,cepat');
+var bukanAdjektif = csv('meja,kerusi,buku,sekolah,pensel,beg,rumah,kucing,berlari,makan,minum,tidur,menulis,membaca,melompat,menyanyi');
+var pengganggu = csv('cantik,merdu,harum,tinggi,sedih,panjang,manis,rajin');
+var jenisPengganggu = csv('sifatan,pancaindera,pancaindera,ukuran,perasaan,ukuran,pancaindera,sifatan');
+var T = { indexSoalan: 1, markah: 0, masa: 90, nyawa: 3, lorongAina: 2, tinggiJatuh: 100, bunyiHidup: true,
+          kataLajur: ['', '', ''], jenisLajur: ['', '', ''], tinggiLajur: [0, 0, 0], lajuLajur: [3, 3, 3] };
+var clockJatuh = null, clockMasa = null, tamatSudah = false;
+var playerMuzik = new Audio(B('muzik_tangkap.mp3')); playerMuzik.loop = true; playerMuzik.volume = 0.4;
+var playerJam = new Audio(B('sfx_jam.mp3')); playerJam.loop = true; playerJam.volume = 0.8;
+function mula(a){ try{ var p = a.play(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+function henti(a){ a.pause(); a.currentTime = 0; }
+function rnd(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function pilihRawak(l){ return l[Math.floor(Math.random() * l.length)]; }
+
+function tunjukArahan(){
+  $('lblArahan').innerHTML = '(' + T.indexSoalan + "/9) Tangkap kata adjektif <font color='#d00000'>" + soalanJenis[T.indexSoalan - 1] + '</font>!';
+}
+function mainBunyi(f){ if(T.bunyiHidup) mainSekali(f, 1); }
+function kemaskiniHati(){
+  for(var i = 1; i <= 3; i++) $('imgHati' + i).src = A(T.nyawa >= i ? 'hati' : 'hati_kosong');
+}
+function aturAina(l){
+  T.lorongAina = l;
+  $('imgAina').style.left = (5 + 30 * (l - 1) + 15) + '%';
+}
+function papan(i){ return $('btnKata' + i); }
+function letakPapan(i){ papan(i).style.top = (T.tinggiLajur[i - 1] * u()) + 'px'; }
+function kataBaharu(i){
+  var rawak = rnd(1, 10), nombor = rnd(1, 8), kata = '', jk = '';
+  T.kataLajur[i - 1] = '';
+  var sasar = soalanKata[T.indexSoalan - 1];
+  if(T.kataLajur.indexOf(sasar) < 0){ kata = sasar; jk = soalanJenis[T.indexSoalan - 1]; }
+  else if(rawak <= 5){
+    if(jenisPengganggu[nombor - 1] === soalanJenis[T.indexSoalan - 1]){ kata = pilihRawak(bukanAdjektif); jk = 'bukan'; }
+    else { kata = pengganggu[nombor - 1]; jk = jenisPengganggu[nombor - 1]; }
+  } else { kata = pilihRawak(bukanAdjektif); jk = 'bukan'; }
+  while(T.kataLajur.indexOf(kata) >= 0){ kata = pilihRawak(bukanAdjektif); jk = 'bukan'; }
+  T.kataLajur[i - 1] = kata; T.jenisLajur[i - 1] = jk;
+  papan(i).textContent = kata;
+  T.tinggiLajur[i - 1] = 0; letakPapan(i);
+  T.lajuLajur[i - 1] = rnd(5, 7);
+}
+function semulaSemuaLorong(){
+  T.kataLajur = ['', '', ''];
+  var m = rnd(1, 3);
+  kataBaharu(m);
+  for(var n = 1; n <= 3; n++) if(n !== m) kataBaharu(n);
+}
+function hentiJam(){ clearInterval(clockJatuh); clearInterval(clockMasa); clockJatuh = clockMasa = null; }
+function tamat(mesej){
+  if(tamatSudah) return; tamatSudah = true;
+  henti(playerMuzik); henti(playerJam); hentiJam();
+  mainBunyi('sound_nextlvl.mp3');
+  if(T.markah > TinyDB.GetValue('tangkap_tertinggi', 0)) TinyDB.StoreValue('tangkap_tertinggi', T.markah);
+  ShowChooseDialog(mesej + '\nMarkah: ' + T.markah + '\nMarkah tertinggi: ' + TinyDB.GetValue('tangkap_tertinggi', 0), 'Tamat!', 'MAIN LAGI', 'MENU', function(c){
+    if(c === 'MENU'){ henti(playerMuzik); henti(playerJam); tutupSkrin(); }
+    else mulaPermainan();
+  });
+}
+function semakTangkap(i){
+  if(T.kataLajur[i - 1] === soalanKata[T.indexSoalan - 1]){
+    T.markah += 10; $('lblMarkah').textContent = 'Markah: ' + T.markah;
+    mainBunyi('sound_correctans.mp3');
+    T.indexSoalan += 1;
+    if(T.indexSoalan > 9){ T.indexSoalan = 9; tamat('Tahniah! Semua 9 soalan selesai!'); }
+    else { tunjukArahan(); semulaSemuaLorong(); }
+  } else {
+    T.nyawa -= 1; kemaskiniHati();
+    mainBunyi('sound_wrongans.mp3');
+    if(T.jenisLajur[i - 1] === 'bukan') ShowAlert(T.kataLajur[i - 1] + ' bukan kata adjektif!');
+    else ShowAlert(T.kataLajur[i - 1] + ' ialah kata adjektif ' + T.jenisLajur[i - 1] + '. Cari kata adjektif ' + soalanJenis[T.indexSoalan - 1] + '!');
+    if(T.nyawa <= 0) tamat('Hati sudah habis!');
+  }
+}
+function tickJatuh(){
+  for(var n = 1; n <= 3; n++){
+    if(!clockJatuh) return;
+    T.tinggiLajur[n - 1] += T.lajuLajur[n - 1];
+    letakPapan(n);
+    if(T.tinggiLajur[n - 1] >= T.tinggiJatuh){
+      if(T.lorongAina === n) semakTangkap(n);
+      kataBaharu(n);
+    }
+  }
+}
+function tickMasa(){
+  T.masa -= 1; $('lblMasa').textContent = 'Masa: ' + T.masa + ' saat';
+  if(T.masa <= 0) tamat('Masa tamat!');
+  if(T.masa === 10 && T.bunyiHidup && clockMasa) mula(playerJam);
+}
+function mulaPermainan(){
+  tamatSudah = false;
+  T.markah = 0; T.masa = 90; T.nyawa = 3; T.indexSoalan = 1;
+  tunjukArahan();
+  $('lblMarkah').textContent = 'Markah: 0'; $('lblMasa').textContent = 'Masa: 90 saat';
+  kemaskiniHati(); aturAina(2);
+  // tinggiJatuh = round(Tangkap.Height * 0.54) - 40   (unit dp)
+  T.tinggiJatuh = Math.round((APP.clientHeight / u()) * 0.54) - 40;
+  semulaSemuaLorong();
+  hentiJam();
+  clockJatuh = setInterval(tickJatuh, 50);
+  clockMasa = setInterval(tickMasa, 1000);
+  henti(playerJam);
+  if(T.bunyiHidup) mula(playerMuzik);
+}
+$('imgMulaMisi').onclick = function(){
+  $('Tangkap').style.backgroundImage = 'url(aset/bg_tangkap.webp)';
+  $('Tangkap').style.backgroundSize = 'cover'; $('Tangkap').style.backgroundPosition = 'center';
+  $('Tangkap').classList.add('main');
+  mulaPermainan();
+};
+$('btnKiri').onclick = function(){ if(T.lorongAina > 1) aturAina(T.lorongAina - 1); };
+$('btnKanan').onclick = function(){ if(T.lorongAina < 3) aturAina(T.lorongAina + 1); };
+document.addEventListener('keydown', function(e){
+  if(!$('Tangkap').classList.contains('main') || tindan[tindan.length - 1] !== 'Tangkap') return;
+  if(e.key === 'ArrowLeft') $('btnKiri').click();
+  if(e.key === 'ArrowRight') $('btnKanan').click();
+});
+$('btnJenisKiri').onclick = function(){ T.indexSoalan -= 1; if(T.indexSoalan < 1) T.indexSoalan = 9; tunjukArahan(); semulaSemuaLorong(); };
+$('btnJenisKanan').onclick = function(){ T.indexSoalan += 1; if(T.indexSoalan > 9) T.indexSoalan = 1; tunjukArahan(); semulaSemuaLorong(); };
+$('btnBunyi').onclick = function(){
+  T.bunyiHidup = !T.bunyiHidup;
+  if(T.bunyiHidup){ mula(playerMuzik); ShowAlert('Bunyi: hidup'); }
+  else { playerMuzik.pause(); henti(playerJam); ShowAlert('Bunyi: tutup'); }
+};
+function hentiTangkap(){ hentiJam(); henti(playerMuzik); henti(playerJam); $('dialogPilih').style.display = 'none'; }
+$('btnRumah').onclick = function(){ hentiTangkap(); tutupSkrin('home'); };
+SKRIN.Tangkap = {
+  mula: function(){
+    tunjukArahan(); aturAina(2);
+    var t = $('Tangkap'); t.classList.remove('main');
+    t.style.backgroundImage = 'url(aset/posterpermulaantangkaplatest.webp)';
+    t.style.backgroundSize = '100% 100%';
+  },
+  tamat: hentiTangkap,
+  back: function(){ hentiTangkap(); tutupSkrin(undefined, true); }
+};
+
+})();
+</script>
+</body>
+</html>
