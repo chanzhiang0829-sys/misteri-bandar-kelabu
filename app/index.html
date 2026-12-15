@@ -643,7 +643,7 @@ $('btnBunyi').onclick = function(){
   else { playerMuzik.pause(); henti(playerJam); ShowAlert('Bunyi: tutup'); }
 };
 function hentiTangkap(){ hentiJam(); henti(playerMuzik); henti(playerJam); $('dialogPilih').style.display = 'none'; }
-$('btnRumah').onclick = function(){ hentiTangkap(); tutupSkrin('home'); };
+$('btnRumah').onclick = function(){ hentiTangkap(); tutupSkrin(); };
 SKRIN.Tangkap = {
   mula: function(){
     tunjukArahan(); aturAina(2);
